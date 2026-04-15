@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramatoulaye Sarr — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+--bg: #080808; --surface: #111111; --surface2: #181818;
+--text: #f0ebe0; --text-muted: #9a9080;
+--accent: #c4622d; --accent2: #d4a574;
+--border: rgba(240,235,224,0.08); --border-accent: rgba(196,98,45,0.3);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; overflow-x: hidden; cursor: none; }
+.cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transition: transform 0.15s ease; mix-blend-mode: screen; }
+.cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(196,98,45,0.5); border-radius: 50%; pointer-events: none; z-index: 9998; transition: transform 0.4s ease, width 0.3s, height 0.3s; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; padding: 1.6rem 4rem; background: rgba(8,8,8,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; letter-spacing: 0.15em; color: var(--text); text-decoration: none; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--accent2); }
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -10%; top: 50%; transform: translateY(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(196,98,45,0.08) 0%, transparent 70%); pointer-events: none; }
+.hero-text { position: relative; z-index: 2; }
+.hero-tag { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+.hero-tag::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+.hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 7vw, 7rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; opacity: 0; animation: fadeUp 0.9s 0.35s forwards; }
+.hero-name .last { display: block; color: transparent; -webkit-text-stroke: 1px var(--text); font-style: italic; font-weight: 300; }
+.hero-desc { margin-top: 2rem; font-size: 0.9rem; font-weight: 400; line-height: 1.8; color: var(--text-muted); max-width: 38ch; opacity: 0; animation: fadeUp 0.9s 0.5s forwards; }
+.hero-cta { margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s 0.65s forwards; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.3s; }
+.btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.btn-primary:hover { background: transparent; color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+.hero-visual { display: flex; justify-content: flex-end; align-items: center; position: relative; z-index: 2; opacity: 0; animation: fadeIn 1.2s 0.5s forwards; }
+.photo-frame { position: relative; width: 380px; height: 460px; }
+.photo-frame::before { content: ''; position: absolute; inset: -12px -12px 12px 12px; border: 1px solid var(--border-accent); border-radius: 2px; z-index: -1; }
+.photo-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 50%, rgba(196,98,45,0.15) 100%); z-index: 1; border-radius: 2px; }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 2px; display: block; }
+.photo-badge { position: absolute; bottom: -1.5rem; left: -2rem; background: var(--surface2); border: 1px solid var(--border-accent); padding: 0.8rem 1.2rem; z-index: 2; }
+.photo-badge .label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); }
+.photo-badge .value { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--text); margin-top: 0.15rem; }
+section { padding: 7rem 4rem; position: relative; }
+.section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 4rem; }
+.section-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1; }
+.section-title em { font-style: italic; color: var(--accent2); }
+.section-line { flex: 1; height: 1px; background: var(--border); }
+.about { background: var(--surface); }
+.about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+.about-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; font-style: italic; line-height: 1.5; color: var(--text-muted); border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+.about-quote strong { color: var(--text); font-style: normal; font-weight: 400; }
+.about-text p { font-size: 0.95rem; line-height: 1.9; color: var(--text-muted); margin-bottom: 1.2rem; }
+.about-text p strong { color: var(--text); font-weight: 600; }
+.info-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+.pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.9rem; background: var(--bg); border: 1px solid var(--border); border-radius: 50px; font-size: 0.72rem; color: var(--text-muted); }
+.pill .dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.skill-card { background: var(--surface); border: 1px solid var(--border); padding: 2rem; border-radius: 4px; transition: border-color 0.3s, transform 0.3s; position: relative; overflow: hidden; }
+.skill-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+.skill-card:hover { border-color: var(--border-accent); transform: translateY(-4px); }
+.skill-card:hover::before { transform: scaleX(1); }
+.skill-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.skill-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.8rem; }
+.skill-items { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.skill-items li { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; }
+.skill-items li::before { content: '→'; color: var(--accent); font-size: 0.7rem; }
+.experience { background: var(--surface); }
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+.exp-item { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); position: relative; }
+.exp-item:last-child { border-bottom: none; }
+.exp-period { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+.exp-company { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.exp-role { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--text); margin-bottom: 1rem; }
+.exp-tasks { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.exp-tasks li { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; padding-left: 1.2rem; position: relative; }
+.exp-tasks li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.edu-card { background: var(--surface); border: 1px solid var(--border); padding: 2rem 2rem 1.5rem; border-radius: 4px; position: relative; overflow: hidden; transition: border-color 0.3s; }
+.edu-card:hover { border-color: var(--border-accent); }
+.edu-year { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: rgba(196,98,45,0.12); position: absolute; top: 0.5rem; right: 1rem; line-height: 1; pointer-events: none; }
+.edu-period { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+.edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; line-height: 1.3; margin-bottom: 0.5rem; }
+.edu-school { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.contact { background: var(--surface); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.contact-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+.contact-headline em { font-style: italic; color: var(--accent2); }
+.contact-sub { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 2.5rem; }
+.contact-links { display: flex; flex-direction: column; gap: 0; }
+.contact-link { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 0; border-bottom: 1px solid var(--border); text-decoration: none; transition: all 0.3s; }
+.contact-link:first-child { border-top: 1px solid var(--border); }
+.contact-link:hover { padding-left: 0.5rem; }
+.contact-link:hover .link-label { color: var(--accent2); }
+.link-type { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); width: 80px; }
+.link-label { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--text); transition: color 0.3s; flex: 1; }
+.link-arrow { color: var(--accent); font-size: 1rem; }
+footer { padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
+.footer-copy { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--text-muted); }
+.footer-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+.footer-tag span { color: var(--accent); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+@media (max-width: 900px) {
+nav { padding: 1.2rem 2rem; }
+.nav-links { display: none; }
+.hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; gap: 3rem; }
+.hero-visual { justify-content: center; }
+.photo-frame { width: 280px; height: 340px; }
+section { padding: 5rem 2rem; }
+.about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+.exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+<a href="#" class="nav-logo">R<span>.</span>Sarr</a>
+<ul class="nav-links">
+<li><a href="#about">Profil</a></li>
+<li><a href="#skills">Compétences</a></li>
+<li><a href="#experience">Expériences</a></li>
+<li><a href="#education">Formation</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-text">
+<div class="hero-tag">Portfolio · Dakar, Sénégal</div>
+<h1 class="hero-name">
+Ramatoulaye
+<span class="last">Sarr</span>
+</h1>
+<p class="hero-desc">Étudiante en Génie Informatique passionnée par le développement web, le design et les nouvelles technologies. Toujours en quête de nouveaux défis.</p>
+<div class="hero-cta">
+<a href="#contact" class="btn btn-primary">Me contacter ↗</a>
+<a href="https://github.com/sarrramatoulaye19-code" target="_blank" class="btn btn-ghost">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+GitHub
+</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="photo-frame">
+<img src="IMG_9208.jpeg" alt="IMG_9208">
+<div class="photo-badge">
+<div class="label">Statut</div>
+<div class="value">Disponible ✦</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="section-header reveal">
+<span class="section-num">01</span>
+<h2 class="section-title">À propos de <em>moi</em></h2>
+<div class="section-line"></div>
+</div>
+<div class="about-grid">
+<blockquote class="about-quote reveal">
+« Curieuse, rigoureuse et passionnée par les <strong>nouvelles technologies</strong> — toujours motivée à apprendre. »
+</blockquote>
+<div class="about-text reveal">
+<p>Étudiante en <strong>Licence 1 de Génie Informatique</strong> à l'Université Professionnelle (UNIPRO), je suis passionnée par le développement web et les solutions digitales. Motivée à apprendre et à relever de nouveaux défis, je m'intègre facilement dans une équipe.</p>
+<p>Je cherche à consolider mes connaissances grâce à des expériences concrètes sur le terrain, que ce soit en développement, en design ou en gestion de projets numériques.</p>
+<div class="info-pills">
+<span class="pill"><span class="dot"></span>Nord Foire, Dakar</span>
+<span class="pill"><span class="dot"></span>Disponible pour stage</span>
+<span class="pill"><span class="dot"></span>Bilingue FR / EN</span>
+<span class="pill"><span class="dot"></span>+221 77 377 60 86</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="section-header reveal">
+<span class="section-num">02</span>
+<h2 class="section-title">Mes <em>compétences</em></h2>
+<div class="section-line"></div>
+</div>
+<div class="skills-grid">
+<div class="skill-card reveal">
+<div class="skill-icon">🌐</div>
+<div class="skill-title">Développement Web</div>
+<ul class="skill-items"><li>HTML5</li><li>CSS3</li><li>JavaScript (bases)</li><li>WordPress</li></ul>
+</div>
+<div class="skill-card reveal">
+<div class="skill-icon">⚙️</div>
+<div class="skill-title">Programmation</div>
+<ul class="skill-items"><li>Langage C (bases académiques)</li><li>Logique algorithmique</li></ul>
+</div>
+<div class="skill-card reveal">
+<div class="skill-icon">🖥️</div>
+<div class="skill-title">Bureautique & Design</div>
+<ul class="skill-items"><li>Microsoft Word / Excel / PowerPoint</li><li>Adobe Photoshop</li></ul>
+</div>
+<div class="skill-card reveal">
+<div class="skill-icon">🔌</div>
+<div class="skill-title">Réseau & Infrastructure</div>
+<ul class="skill-items"><li>Câblage RJ45</li><li>Installation réseau</li><li>Assistance technique</li></ul>
+</div>
+<div class="skill-card reveal">
+<div class="skill-icon">📱</div>
+<div class="skill-title">Digital & E-commerce</div>
+<ul class="skill-items"><li>Gestion boutique Facebook/Instagram</li><li>Création de contenus visuels</li><li>Service client en ligne</li></ul>
+</div>
+<div class="skill-card reveal">
+<div class="skill-icon">🤝</div>
+<div class="skill-title">Soft Skills</div>
+<ul class="skill-items"><li>Travail en équipe</li><li>Autonomie</li><li>Rigueur & curiosité</li><li>Adaptabilité</li></ul>
+</div>
+</div>
+</section>
+
+<section class="experience" id="experience">
+<div class="section-header reveal">
+<span class="section-num">03</span>
+<h2 class="section-title">Mes <em>expériences</em></h2>
+<div class="section-line"></div>
+</div>
+<div class="exp-list">
+<div class="exp-item reveal">
+<div class="exp-meta">
+<div class="exp-period">Juin — Juillet 2025</div>
+<div class="exp-company">TGI</div>
+</div>
+<div class="exp-content">
+<h3 class="exp-role">Stagiaire en Informatique</h3>
+<ul class="exp-tasks">
+<li>Câblage RJ45 et assistance à l'installation réseau</li>
+<li>Création de site internet sous WordPress</li>
+</ul>
+</div>
+</div>
+<div class="exp-item reveal">
+<div class="exp-meta">
+<div class="exp-period">2023 — 2024</div>
+<div class="exp-company">Auto-entrepreneur</div>
+</div>
+<div class="exp-content">
+<h3 class="exp-role">E-commerce & Gestion Digitale</h3>
+<ul class="exp-tasks">
+<li>Gestion d'une boutique digitale sur Facebook & Instagram</li>
+<li>Création de contenus visuels d'engagement</li>
+<li>Service client et gestion des commandes</li>
+</ul>
+</div>
+</div>
+<div class="exp-item reveal">
+<div class="exp-meta">
+<div class="exp-period">2022 — 2023</div>
+<div class="exp-company">Commerce</div>
+</div>
+<div class="exp-content">
+<h3 class="exp-role">Caissière</h3>
+<ul class="exp-tasks">
+<li>Gestion de caisse, encaissements et suivi des stocks</li>
+<li>Accueil et orientation des clients</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="education">
+<div class="section-header reveal">
+<span class="section-num">04</span>
+<h2 class="section-title">Ma <em>formation</em></h2>
+<div class="section-line"></div>
+</div>
+<div class="edu-grid">
+<div class="edu-card reveal">
+<div class="edu-year">2025</div>
+<div class="edu-period">2024 – 2025</div>
+<h3 class="edu-degree">Licence 1 — Génie Informatique</h3>
+<div class="edu-school">Université Professionnelle (UNIPRO)</div>
+</div>
+<div class="edu-card reveal">
+<div class="edu-year">2025</div>
+<div class="edu-period">2024 – 2025</div>
+<h3 class="edu-degree">Licence 1 — Administration Économique et Sociale</h3>
+<div class="edu-school">Université Numérique</div>
+</div>
+<div class="edu-card reveal">
+<div class="edu-year">2024</div>
+<div class="edu-period">2023 – 2024</div>
+<h3 class="edu-degree">Baccalauréat — Série L2</h3>
+<div class="edu-school">Lycée de Keur Moussa</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="section-header reveal">
+<span class="section-num">05</span>
+<h2 class="section-title">Entrer en <em>contact</em></h2>
+<div class="section-line"></div>
+</div>
+<div class="contact-grid">
+<div class="reveal">
+<h3 class="contact-headline">Travaillons <em>ensemble</em></h3>
+<p class="contact-sub">Disponible pour des stages, des projets freelance ou toute collaboration dans le domaine du développement web et du digital. N'hésite pas à me contacter !</p>
+</div>
+<div class="contact-links reveal">
+<a href="mailto:sarrramatoulaye19@gmail.com" class="contact-link">
+<span class="link-type">Email</span>
+<span class="link-label">sarrramatoulaye19@gmail.com</span>
+<span class="link-arrow">↗</span>
+</a>
+<a href="tel:+221773776086" class="contact-link">
+<span class="link-type">Téléphone</span>
+<span class="link-label">+221 77 377 60 86</span>
+<span class="link-arrow">↗</span>
+</a>
+<a href="https://github.com/sarrramatoulaye19-code" target="_blank" class="contact-link">
+<span class="link-type">GitHub</span>
+<span class="link-label">github.com/sarrramatoulaye19-code</span>
+<span class="link-arrow">↗</span>
+</a>
+<a href="#" class="contact-link">
+<span class="link-type">Localisation</span>
+<span class="link-label">Nord Foire, Dakar — Sénégal</span>
+<span class="link-arrow">↗</span>
+</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-copy">© 2025 Ramatoulaye Sarr — Tous droits réservés</div>
+<div class="footer-tag">Conçu avec <span>♥</span> · Dakar</div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+mx = e.clientX; my = e.clientY;
+cursor.style.left = mx - 5 + 'px';
+cursor.style.top = my - 5 + 'px';
+});
+const lerp = (a, b, t) => a + (b - a) * t;
+function animateRing() {
+rx = lerp(rx, mx, 0.12); ry = lerp(ry, my, 0.12);
+ring.style.left = rx - 18 + 'px'; ring.style.top = ry - 18 + 'px';
+requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a, button').forEach(el => {
+el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; ring.style.width = '60px'; ring.style.height = '60px'; });
+el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.width = '36px'; ring.style.height = '36px'; });
+});
+const observer = new IntersectionObserver(entries => {
+entries.forEach((entry, i) => {
+if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 80); }
+});
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
